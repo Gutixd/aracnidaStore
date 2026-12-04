@@ -81,6 +81,25 @@ h1, h2, h3 { letter-spacing: -0.025em; }
 }
 .marquee:hover { animation-play-state: paused; }
 
+/* Nieve navideña de la portada (solo se monta en diciembre). */
+@keyframes xmas-fall {
+  from { transform: translate3d(0, -10vh, 0) rotate(0deg); }
+  to   { transform: translate3d(var(--drift, 0), 110vh, 0) rotate(360deg); }
+}
+.xmas-flake {
+  position: absolute;
+  top: 0;
+  color: rgba(255, 255, 255, .85);
+  text-shadow: 0 0 6px rgba(255, 255, 255, .5);
+  animation-name: xmas-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .xmas-snow { display: none; }
+}
+
 /* Texto en movimiento constante marea a quien tenga sensibilidad
    vestibular; si el sistema pide menos movimiento, se queda quieto. */
 @media (prefers-reduced-motion: reduce) {

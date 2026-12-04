@@ -7,6 +7,7 @@ import { ShoppingCart, Menu, X, Search, Shirt, Drama, Sparkles, PawPrint, Gift, 
 import { useState, useEffect } from 'react'
 import { usePathname } from 'next/navigation'
 import { NavLink } from './NavLink'
+import { SantaHat } from './ChristmasSnow'
 
 const MOBILE_LINKS = [
   { href: '/products', label: 'Todo el catálogo', icon: Sparkles },
@@ -56,9 +57,12 @@ export function Navbar() {
 
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2.5 group">
+            <div className="relative">
+            <SantaHat />
             <div className="w-9 h-9 rounded-lg overflow-hidden"
               style={{ background: '#fff', boxShadow: scrolled ? '0 0 0 1px rgba(16,16,20,.08)' : '0 2px 12px rgba(0,0,0,.25)' }}>
               <Image src="/logo.jpeg" alt="AracnidaStore" width={36} height={36} className="object-cover" priority />
+            </div>
             </div>
             <span className="text-[17px] font-bold tracking-tight" style={{ color: scrolled ? 'var(--text)' : '#fff', letterSpacing: '-.03em' }}>
               Aracnida<span style={{ color: '#c0392b' }}>Store</span>

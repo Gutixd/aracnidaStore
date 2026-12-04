@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { ShoppingBag, ChevronRight } from 'lucide-react'
+import { ChristmasSnow } from './ChristmasSnow'
 
 const HERO_SHOWCASE = [
   { src: '/products/disfraz-miles-morales.jpg', alt: 'Disfraz Spider-Man Miles Morales', href: '/products/disfraz-miles-morales' },
@@ -43,6 +44,9 @@ export function HeroVideo() {
           video; ahora el blanco se lee nítido en cualquier cuadro. */}
       <div className="absolute inset-0 pointer-events-none" style={{ zIndex: 1,
         background: 'linear-gradient(180deg, rgba(8,8,10,.55) 0%, rgba(8,8,10,.45) 40%, rgba(8,8,10,.85) 100%)' }} />
+
+      {/* Nieve: solo en diciembre, entre el video y el texto */}
+      <ChristmasSnow />
 
       {/* Contenido */}
       <div className="relative w-full" style={{ zIndex: 3 }}>
