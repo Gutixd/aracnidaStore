@@ -5,6 +5,7 @@ import { FREE_SHIPPING_THRESHOLD, MIN_SHIPPING_COST } from '@/lib/shipping'
 import { PICKUP_PLACE } from '@/lib/pickup'
 import { RESERVATION_MIN_DAYS } from '@/lib/reservations'
 import { formatPrice } from '@/lib/utils'
+import { isChristmasSeason } from '@/lib/season'
 
 /**
  * Barra roja en loop arriba de todo. Cada mensaje es una condición REAL de
@@ -49,7 +50,11 @@ export function AnnouncementBar({ renderedAt }: { renderedAt: number }) {
   // eslint-disable-next-line react-hooks/set-state-in-effect -- sincroniza con el reloj real tras hidratar
   useEffect(() => { setNow(Date.now()) }, [])
   const blackFriday = getBlackFridayMessage(new Date(now))
-  const messages = blackFriday ? [blackFriday, ...MESSAGES] : MESSAGES
+  // Diciembre: saludo navideño primero. No promete fechas de entrega (eso
+  // depende del courier), solo invita a regalar.
+  const christmas = isChristmasSeason(new Date(now))
+  const seasonal = [christmas && '🎄 ESTA NAVIDAD, REGALA UN TRAJE DE SPIDER-MAN', blackFriday].filter(Boolean) as string[]
+  const messages = [...seasonal, ...MESSAGES]
 
   // La lista se duplica para que el loop no muestre un vacío al reiniciar:
   // la animación desplaza exactamente la mitad del ancho total.
@@ -73,7 +78,7 @@ export function AnnouncementBar({ renderedAt }: { renderedAt: number }) {
             aria-hidden={i >= messages.length}
           >
             {msg}
-            <span style={{ color: 'rgba(255,255,255,.45)' }}>✦</span>
+            <span style={{ color: 'rgba(255,255,255,.55)' }}>{christmas ? '❄' : '✦'}</span>
           </span>
         ))}
       </div>
